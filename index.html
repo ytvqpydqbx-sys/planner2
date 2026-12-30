@@ -103,6 +103,7 @@ function parseX(wb){const ws=wb.Sheets[wb.SheetNames.find(n=>/スケジュール
   if(t=="計画"){const subj=String(row[cs]||"").trim();if(!subj||subj=="（科目名）"){pend=null;continue}
    pend={mon,subj,items:[...Array(7)].map((_,i)=>{const v=row[c0+i];return v==null||v===""||v===0?null:String(v)}),done:Array(7).fill(false),short:csh>=0&&row[csh]?String(row[csh]):""};out.push(pend)}
   else if(t=="完了"&&pend&&pend.mon==mon){for(let i=0;i<7;i++)pend.done[i]=!!row[c0+i]}}
+ out.forEach(w=>{for(let i=0;i<7;i++){const t=w.items[i];if(!t)continue;const P=t.split(/／|\r?\n/).map(x=>x.trim()).filter(Boolean);w.items[i]=P[0]||null;P.slice(1).forEach(x=>{const n=w.items.length;w.items.push(x);w.done.push(w.done[i]);w.dy=w.dy||{};w.dy[n]=i})}});
  return out}
 function impX(el){const f=el.files[0];if(!f)return;if(!window.XLSX){alert("Excelの読み込みにはネット接続が必要です");return}
  const r=new FileReader();r.onload=()=>{let out;try{out=parseX(XLSX.read(r.result,{type:"array",cellDates:true}));if(!out.length)throw 0}catch(e){alert("取り込めませんでした。見出し行に「科目・種別・月〜日」がある表か確認してください（下の「Excelに書き出す」の形式が基準です）");return}
@@ -113,7 +114,36 @@ function expX(){if(!window.XLSX){alert("Excelの書き出しにはネット接�
  if(!W.some(w=>w.items.some(Boolean)))mons.slice(0,4).forEach(m=>{a.push([m,"（科目名）","計画","","","","","","","",""]);a.push([m,"","完了","","","","","","","",""])});
  W.forEach(w=>{const T=[0,1,2,3,4,5,6].map(j=>tasksOn(w.subj,w.mon,j));a.push([w.mon,w.subj,"計画",...T.map(l=>l.map(x=>x.t).join("／")),w.short||""]);a.push([w.mon,"","完了",...T.map(l=>l.length&&l.every(x=>S.done[k(x.w,x.i)])?"✓":"")]);
   if(w===W.filter(y=>y.mon==w.mon).at(-1)){const Q=[0,1,2,3,4,5,6].map(j=>S.q.filter(x=>S.qa[qid(x)]==addD(w.mon,j)).map(x=>x.s+" "+x.t+" "+x.n+(x.dn?" ✓":"")).join("／"));if(Q.some(Boolean))a.push([w.mon,"","振り分け",...Q,""])}});
- const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(a),"学習スケジュール");XLSX.writeFile(wb,"study-schedule-"+iso(new Date())+".xlsx")}
+ const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(a),"学習スケジュール");
+ const e=mons[0]||iso(new Date()),G=[["学習スケジュールの書き方（人もAIも、この説明に従って「学習スケジュール」シートを作ってください）"],[""],
+  ["■ 読み込まれるのは「学習スケジュール」シートだけです。この「説明」シートは読み込まれません。"],
+  ["■ 1行目は見出しです。列の並びと見出しの文字を変えないでください：週(月曜日)／科目／種別／月／火／水／木／金／土／日／短答式 今週の目安"],[""],
+  ["■ 各列の意味"],
+  ["・週(月曜日)：その週の月曜日の日付。YYYY-MM-DD の形（例："+e+"）。月曜日以外の日付を入れると、その日を含む週の月曜日として扱います。"],
+  ["・科目：科目名（例：鑑定理論、民法、英語）。同じ科目は毎週同じ名前にしてください。"],
+  ["・種別：「計画」または「完了」。"],
+  ["・月〜日：その曜日にやる予定を書きます。予定がない日は空欄にします。"],
+  ["・短答式 今週の目安：任意のメモ。「957〜976問目」のように番号の範囲を書くと、記録画面の初期値に使われます。"],[""],
+  ["■ 行の組み方"],
+  ["・1週×1科目につき2行1組です。1行目が「計画」の行、そのすぐ下が「完了」の行です。"],
+  ["・「完了」の行は、科目を空欄にし、終わった日のセルに ✓ を入れます（何か文字が入っていれば完了扱い）。最初は空欄で構いません。"],
+  ["・科目が複数あるときは、同じ週の中で科目ごとに2行ずつ並べます。"],[""],
+  ["■ 1つのセルに複数の予定を書くとき"],
+  ["・全角の「／」で区切るか、セル内で改行します。それぞれが別の予定（別のチェック欄）になります。"],
+  ["・半角の「/」は区切りになりません。1つの予定の中で区切りたくない場合は「・」などを使います。"],
+  ["・例：「暗記：総論7章①／短答：10問」→「暗記：総論7章①」と「短答：10問」の2件"],[""],
+  ["■ 読み込まれない行"],
+  ["・科目が空欄の「計画」行、科目が「（科目名）」のままの行、種別が「振り分け」の行（アプリが書き出す参考情報）。"],[""],
+  ["■ 期間"],
+  ["・週は月曜始まりです。アプリで使える期間は "+CFG.end+" までです。"],[""],
+  ["■ 例（2行1組）"],
+  ["週(月曜日)","科目","種別","月","火","水","木","金","土","日","短答式 今週の目安"],
+  [e,"英語","計画","単語100","文法 第1章","","長文1／単語100","","模試","","1〜20問目"],
+  [e,"","完了","✓","","","","","",""],[""],
+  ["■ AIに作ってもらうときの頼み方（例）"],
+  ["「この説明に従って、○○試験の学習計画を、"+e+" の週から○週分、『学習スケジュール』シートの形式で作ってください。科目は○○と○○です。」"]];
+ const ws=XLSX.utils.aoa_to_sheet(G);ws["!cols"]=[{wch:16},{wch:12},{wch:8},{wch:14},{wch:14},{wch:14},{wch:14},{wch:14},{wch:14},{wch:14},{wch:14}];XLSX.utils.book_append_sheet(wb,ws,"説明");
+ XLSX.writeFile(wb,"study-schedule-"+iso(new Date())+".xlsx")}
 function resetPlan(){if(confirm("予定をすべて消します。完了・振替・外した状態も消えます（過去問の記録と問題データは残ります）。元に戻せません。よろしいですか？")){S.plan=[];S.done={};S.mv={};S.sk={};S.kp={};delete S.rbd;save();init();draw()}}
 let cur=new Date(),tab="today",menu=false,ov=false,pk=null,pw="",res="○";
 const wkOf=d=>{const m=monOf(d);return mons.includes(m)?m:(m<mons[0]?mons[0]:mons[mons.length-1])};

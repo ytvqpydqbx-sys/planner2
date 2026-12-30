@@ -1,6 +1,6 @@
 // Planner Service Worker
 // 更新を配信したら CACHE のバージョン番号を上げる（古いキャッシュが自動で消える）
-const CACHE = 'kantei-planner-v57';
+const CACHE = 'kantei-planner-v58';
 const CORE = [
   './',
   './index.html',
