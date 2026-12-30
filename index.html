@@ -1,0 +1,374 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d2a44">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Planner"><title>Planner</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--ink:#1d2a44;--sub:#6b7488;--line:#e2e5ec;--ok:#2e8b57;--ng:#c0392b;--warn:#d68910;--c1:#2f6f8f;--c2:#8a6420;--c3:#4d7c3a;--acc:#1d2a44;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151f;--card:#1a2232;--ink:#e8ecf4;--sub:#93a0b8;--line:#2b3548;--c1:#6fb3d2;--c2:#d9a94f;--c3:#8fc474;--acc:#d9a94f}}
+:root[data-theme="dark"]{--bg:#10151f;--card:#1a2232;--ink:#e8ecf4;--sub:#93a0b8;--line:#2b3548;--c1:#6fb3d2;--c2:#d9a94f;--c3:#8fc474;--acc:#d9a94f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Zen Kaku Gothic New",-apple-system,"Hiragino Sans",sans-serif;padding-bottom:76px}
+main{max-width:640px;margin:0 auto;padding:12px}
+h1,h2,h3,b{font-weight:500}
+h1{font-size:17px;margin:0}h2{font-size:15px;margin:18px 0 8px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:4px 2px 10px}
+.bar{height:4px;background:var(--line);border-radius:2px;overflow:hidden}.bar i{display:block;height:100%;background:#d9a94f;transition:width .3s}
+.nav{display:flex;align-items:center;gap:8px;margin:6px 0 12px}.nav b{flex:1;text-align:center;font-size:16px}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-height:40px;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.card{background:var(--card);border-radius:10px;padding:12px 14px;margin-bottom:12px;border-left:2px solid var(--c)}
+.card h3{margin:0 0 6px;font-size:14px;color:var(--c)}
+.t{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);cursor:pointer}.t:first-of-type{border-top:0}
+.t .ck{flex:none;width:26px;height:26px;border:1.5px solid var(--sub);border-radius:6px;display:grid;place-items:center;font-weight:500;color:#fff}
+.t.on .ck{background:#d9a94f;border-color:#d9a94f;color:#1d2a44}.t.on .tx{color:var(--sub);text-decoration:line-through}
+.d{flex:none;width:22px;color:var(--sub);font-size:13px;padding-top:2px}
+.mvb{flex:none;display:grid;place-items:center;width:40px;height:40px;min-height:0;margin:-8px -10px -8px auto;padding:0;border:0;border-radius:0;background:none;color:var(--sub);cursor:pointer}
+.t.off .tx{color:var(--sub);text-decoration:line-through}.t.off .d{opacity:.5}
+.rbt{flex:none;min-height:0;padding:4px 12px;font-size:13px;margin-left:auto}.mvb+.rbt{margin-left:16px}.mvb+.mvb{margin-left:0}.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:14px;padding:8px 8px 8px 16px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:14px;white-space:nowrap}.toast button{min-height:0;padding:6px 12px;border:0;background:none;color:var(--c2);font-weight:500}.nav .alb{flex:none;min-height:0;padding:4px 12px;font-size:13px}.r:has(.rcs){align-items:center}.rcs{margin:0;gap:6px}.rcs button{min-width:40px;min-height:34px;padding:0 8px}.rgr{display:flex;align-items:center;gap:6px;margin:8px 0}.rgr input{width:90px;margin:0}.chs{display:flex;flex-wrap:wrap;gap:6px}.chp{min-height:0;padding:6px 8px;font-size:14px;font-variant-numeric:tabular-nums}.chp.ng{color:var(--ng);border-color:var(--ng)}.adb{width:100%;margin-bottom:12px}.wk .dh{margin:10px 0 0;font-size:12px}.wk .dh:first-child{margin-top:0}.wk .tdh{color:var(--acc);font-weight:500}.wk .t:not(.on)>.d{display:none}.seg{scroll-margin-top:64px;display:flex;margin:0 0 14px;border:1px solid var(--line);border-radius:8px;overflow:hidden}.seg button{flex:1;min-height:36px;border:0;border-radius:0;background:none;color:var(--sub);font-size:14px}.seg button.a{background:var(--acc);color:var(--card)}.rck{padding:0;min-height:0;background:none;font-size:14px}.hub{display:flex;align-items:center;gap:6px;margin:0 0 12px;font-size:14px}.hub>span{flex:1;color:var(--sub)}.hbs{display:flex;flex-wrap:wrap;gap:6px}.hb{min-height:0;padding:4px 6px;font-size:13px;border:0;background:none;color:var(--acc)}.tic{display:flex;align-items:center;gap:6px}.tic .mn{margin-right:0;padding:4px 8px}.tic .mn:last-child{margin-right:-10px}.wk .t{align-items:center;padding:5px 0}.wk .tx{min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wk .ck{width:24px;height:24px}.wdn{padding:8px 0 2px;border-top:1px solid var(--line)}.wpc{font-size:12px;font-weight:400;color:var(--sub);margin-left:4px}.wbar{height:2px;margin:-4px 0 12px}.nwd{display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:8px;text-align:left}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:14px}.ch{font-size:11px;color:var(--sub);text-align:center;padding:2px 0 4px}.cd{display:flex;flex-direction:column;align-items:center;gap:1px;min-height:48px;padding:5px 0 3px;border:0;border-radius:8px;background:none;color:var(--ink);font-size:14px}.cd b{font-weight:400;width:26px;height:26px;line-height:26px;border-radius:50%}.cd small{font-size:11px;line-height:1.2;color:var(--warn);min-height:13px}.cd small.ok{color:var(--c2)}.cd.td b{color:var(--acc);font-weight:500;text-decoration:underline 2px var(--c2);text-underline-offset:4px}.cd.sel b{background:var(--acc);color:var(--card)}.cd.out{opacity:.35}.rbt+.rbt{margin-left:8px}textarea{resize:vertical;line-height:1.5}
+.t.ed{cursor:default}.rbend{margin-top:16px}
+.pkbg{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.3)}
+.pk{position:fixed;left:0;right:0;bottom:0;z-index:31;background:var(--card);border-radius:10px 10px 0 0;padding:16px 12px calc(20px + env(safe-area-inset-bottom,0px))}
+.pkh{display:flex;justify-content:space-between;align-items:center;max-width:560px;min-height:48px;margin:0 auto 12px}.pkw{display:flex;align-items:center}.pkt{min-height:0;padding:6px 14px;font-size:13px;color:var(--sub)}.pkn{width:44px;min-height:40px;padding:0;border:0;background:none;font-size:22px;color:var(--sub)}
+.pkr{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:560px;margin:0 auto}
+.pkd{position:relative;display:flex;flex-direction:column;align-items:center;gap:0;min-height:48px;padding:5px 0 2px;border:0;border-radius:8px;background:none}.pkd:disabled{opacity:.3}.pkc{font-size:11px;color:var(--sub);text-align:center;padding-bottom:4px}.pkd small{font-size:8px;line-height:12px;min-height:12px;color:var(--sub);letter-spacing:2px}.pkd b{font-size:16px;font-weight:400}
+.pkn:disabled,.pkt:disabled{opacity:.3}
+.pkd.cur{background:var(--acc)}.pkd.cur small,.pkd.cur b{color:var(--bg)}
+.pkd.td b{text-decoration:underline 2px #d9a94f;text-underline-offset:4px}.pkd.cur.td b{text-decoration-color:var(--bg)}
+.pkf{display:flex;justify-content:center;max-width:560px;margin:16px auto 0}.pkf button{min-height:0;padding:6px 14px;font-size:13px;color:var(--sub)}
+.mk{display:inline-block;margin-left:6px;padding:2px 6px;min-height:0;border:0;border-radius:6px;background:none;color:var(--sub);font-size:11px;text-decoration:none;vertical-align:baseline}
+.sj{display:inline-block;margin-right:6px;font-size:11px;text-decoration:none}
+.ovh{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:0;padding:0;border:0;background:none;text-align:left}.ovh span{color:var(--sub);font-size:13px}.hr{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:0;padding:11px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;font-size:15px;color:var(--ink);text-align:left}.hr span+span{color:var(--sub);font-size:13px}
+.gh{display:flex;justify-content:space-between;align-items:center;margin:12px 0 0;font-size:13px;font-weight:400;color:var(--sub)}.gh+.t{border-top:0}.gsel{min-height:0;padding:2px 10px;font-size:12px;color:var(--sub)}
+.t.sel .ck{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+
+.pri:disabled{opacity:.4}.today .d{color:var(--ng);font-weight:500}
+.note{color:var(--sub);font-size:12.5px;margin-top:6px}.empty{color:var(--sub);padding:6px 0}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs button{flex:1;border:0;border-radius:0;background:none;padding:12px 4px;color:var(--sub);font-size:13px}.tabs button{font-weight:400;position:relative}.tabs .a{color:var(--ink);font-weight:500}.tabs .a::after{content:"";position:absolute;left:50%;bottom:6px;width:22px;height:3px;margin-left:-11px;border-radius:2px;background:#d9a94f}
+.mn{border:0;background:none;min-height:40px;padding:4px 10px;font-size:22px;line-height:1;color:var(--sub)}.top .mn{margin-right:-10px}.sheet{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(24px + env(safe-area-inset-bottom,0px))}.sheet>*{max-width:616px;margin-left:auto;margin-right:auto}.sh{position:sticky;top:0;z-index:1;background:var(--bg);display:flex;justify-content:space-between;align-items:center;font-size:17px;padding:10px 0 6px}
+.rs{display:flex;gap:8px;margin:8px 0}.rs button{flex:1;font-size:18px}.rs .a{background:var(--ink);color:var(--bg)}
+input,select,textarea{font:inherit;width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin:3px 0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pri{background:var(--acc);color:#fff;border:0;width:100%;font-weight:500}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .pri{color:#1d2a44}}:root[data-theme="dark"] .pri{color:#1d2a44}
+.r{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.tag{font-size:12px;padding:1px 8px;border-radius:6px;background:var(--ng);color:#fff}
+.sc{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:6px 4px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}td:first-child,th:first-child{text-align:left}
+</style></head><body><main id="app"></main><nav class="tabs" id="tabs"></nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const CFG={
+ end:"2028-08-31",
+ extraSubj:["民法"],
+ kinds:[["opt",["^今週分","^短答過去問\\s*\\d+問"]],["keep",["基礎答練","アプローチ"]],["pick",["^暗記の振り返り"]],["must",["基本講義","入門講義","基準・留意事項暗記","ミニテスト","^復習：基準"]]],
+ kindDefault:"pick",
+ fix:{subj:"行政法規",re:"^過去問\\s*\\d+問([（(][^）)]*[）)])?$"},
+ kindLabel:{must:"必須（動画受講・暗記・ミニテスト）",pick:"週ごとに選ぶ",opt:"消してよい（短答過去問・週のまとめ復習）",keep:"そのまま（答練・アプローチ）",fix:"固定（行政法規の過去問）"},
+ recTypes:["短答","論文","ミニテスト"],
+ qTypes:["論文過去問","短答過去問","ミニテスト","暗記文"],
+ essaySubj:"鑑定理論"
+};
+const DN="月火水木金土日".split("");
+let W,SUB,COL,mons;
+const KEY="kantei-planner-v1";let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S)S={done:{},rec:[],plan:[]};
+W=S.plan||[];
+S.rm=S.rm||{on:false,time:"20:00",last:""};
+S.mv=S.mv||{};
+const SB_URL="https://ynjdeqtysvjhwdqwwfds.supabase.co",SB_KEY="sb_publishable_cXuxCcdAHUC_hfd8TGHB5A_f5R0Un7F";
+let booted=false,sb=null,sbU=null,sbTm=0,sbLast="",sbAsk=null,sbErr="";
+const save=()=>{if(booted)S._t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(booted)sbPush()};
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const monOf=d=>{const x=new Date(d);x.setDate(x.getDate()-(x.getDay()+6)%7);return iso(x)};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function ext(){const ss=[...new Set(W.map(w=>w.subj))];let m=[...new Set(W.map(w=>w.mon))].sort().pop();for(;;){const d=new Date(m+"T00:00");d.setDate(d.getDate()+7);if(iso(d)>CFG.end)break;m=iso(d);ss.forEach(s=>W.push({mon:m,subj:s,items:Array(7).fill(null),done:Array(7).fill(false),short:""}))}}
+function init(){W=S.plan||[];ext();SUB=[...new Set(W.map(w=>w.subj))];const p=["var(--c1)","var(--c2)","var(--c3)","var(--warn)","var(--ng)"];COL={};SUB.forEach((s,i)=>COL[s]=p[i%5]);mons=[...new Set(W.map(w=>w.mon))].sort();if(!mons.length){let d=monOf(new Date());while(d<=CFG.end){mons.push(d);const x=new Date(d+"T00:00");x.setDate(x.getDate()+7);d=iso(x)}}fixS()}
+init();
+function parseX(wb){const ws=wb.Sheets[wb.SheetNames.find(n=>/スケジュール|schedule/i.test(n))||wb.SheetNames[0]];
+ const R=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:null});
+ const hi=R.findIndex(r=>r.includes("科目")&&r.includes("月")&&r.includes("日"));if(hi<0)throw 0;
+ const H=R[hi],cs=H.indexOf("科目"),ct=H.indexOf("種別"),c0=H.indexOf("月"),csh=H.findIndex(x=>typeof x=="string"&&x.startsWith("短答"));
+ const out=[];let pend=null,last=null;
+ for(let r=hi+1;r<R.length;r++){const row=R[r];if(!row)continue;let mon=null;
+  for(const v of row){if(v instanceof Date)mon=iso(new Date(v.getTime()+432e5));else if(typeof v=="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v))mon=v}
+  if(!mon){const m=String(row[0]||"").match(/(\d+)\/(\d+)/);if(m){const n=new Date();let y=n.getFullYear(),d=new Date(y,m[1]-1,m[2]);if(d<new Date(n-2e10))d=new Date(y+1,m[1]-1,m[2]);mon=iso(d)}}
+  mon=mon?monOf(new Date(mon+"T00:00")):last;if(!mon)continue;last=mon;
+  const t=row[ct];
+  if(t=="計画"){const subj=String(row[cs]||"").trim();if(!subj||subj=="（科目名）"){pend=null;continue}
+   pend={mon,subj,items:[...Array(7)].map((_,i)=>{const v=row[c0+i];return v==null||v===""||v===0?null:String(v)}),done:Array(7).fill(false),short:csh>=0&&row[csh]?String(row[csh]):""};out.push(pend)}
+  else if(t=="完了"&&pend&&pend.mon==mon){for(let i=0;i<7;i++)pend.done[i]=!!row[c0+i]}}
+ return out}
+function impX(el){const f=el.files[0];if(!f)return;if(!window.XLSX){alert("Excelの読み込みにはネット接続が必要です");return}
+ const r=new FileReader();r.onload=()=>{let out;try{out=parseX(XLSX.read(r.result,{type:"array",cellDates:true}));if(!out.length)throw 0}catch(e){alert("取り込めませんでした。見出し行に「科目・種別・月〜日」がある表か確認してください（下の「Excelに書き出す」の形式が基準です）");return}
+  const nm=Object.keys(S.mv).length,ns=Object.keys(S.sk).length;if(!confirm(new Set(out.map(w=>w.mon)).size+"週分（"+out.length+"行）を取り込みます。今の予定は置き換わり、完了チェックは引き継がれます。"+(nm?"いまの振替"+nm+"件は取り消されます。":"")+(ns?"外した予定"+ns+"件は、取り込む予定表に入っていれば元に戻ります。":"")+"よろしいですか？"))return;
+  Object.keys(S.mv).forEach(q=>{const p=q.split("|"),i=+p[2],o=W.find(w=>w.mon==p[0]&&w.subj==p[1]),n=out.find(w=>w.mon==p[0]&&w.subj==p[1]);if(!o||!n||n.items[i]!==o.items[i])delete S.done[q]});S.mv={};S.sk={};S.kp={};S.plan=out;out.forEach(w=>w.done.forEach((v,i)=>{if(v)S.done[k(w,i)]=1}));save();init();cur=new Date();draw()};r.readAsArrayBuffer(f);el.value=""}
+function expX(){if(!window.XLSX){alert("Excelの書き出しにはネット接続が必要です");return}
+ const a=[["週(月曜日)","科目","種別","月","火","水","木","金","土","日","短答式 今週の目安"]];
+ if(!W.some(w=>w.items.some(Boolean)))mons.slice(0,4).forEach(m=>{a.push([m,"（科目名）","計画","","","","","","","",""]);a.push([m,"","完了","","","","","","","",""])});
+ W.forEach(w=>{const T=[0,1,2,3,4,5,6].map(j=>tasksOn(w.subj,w.mon,j));a.push([w.mon,w.subj,"計画",...T.map(l=>l.map(x=>x.t).join("／")),w.short||""]);a.push([w.mon,"","完了",...T.map(l=>l.length&&l.every(x=>S.done[k(x.w,x.i)])?"✓":"")]);
+  if(w===W.filter(y=>y.mon==w.mon).at(-1)){const Q=[0,1,2,3,4,5,6].map(j=>S.q.filter(x=>S.qa[qid(x)]==addD(w.mon,j)).map(x=>x.s+" "+x.t+" "+x.n+(x.dn?" ✓":"")).join("／"));if(Q.some(Boolean))a.push([w.mon,"","振り分け",...Q,""])}});
+ const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(a),"学習スケジュール");XLSX.writeFile(wb,"study-schedule-"+iso(new Date())+".xlsx")}
+function resetPlan(){if(confirm("予定をすべて消します。完了・振替・外した状態も消えます（過去問の記録と問題データは残ります）。元に戻せません。よろしいですか？")){S.plan=[];S.done={};S.mv={};S.sk={};S.kp={};delete S.rbd;save();init();draw()}}
+let cur=new Date(),tab="today",menu=false,ov=false,pk=null,pw="",res="○";
+const wkOf=d=>{const m=monOf(d);return mons.includes(m)?m:(m<mons[0]?mons[0]:mons[mons.length-1])};
+const wk=(m,s)=>W.find(w=>w.mon==m&&w.subj==s);
+const k=(w,i)=>w.mon+"|"+w.subj+"|"+i;
+const addD=(m,n)=>{const d=new Date(m+"T00:00");d.setDate(d.getDate()+n);return iso(d)};
+const baseD=(w,i)=>addD(w.mon,i<7?i:w.dy[i]);
+const origK=key=>{const p=key.split("|"),i=+p[p.length-1],w=wk(p[0],p[1]);return w?baseD(w,i):addD(p[0],i)};
+const slotDate=(w,i)=>S.mv[k(w,i)]||baseD(w,i);
+const md=ds=>(+ds.slice(5,7))+"/"+(+ds.slice(8));
+const fx=(w,t)=>!!CFG.fix&&w.subj==CFG.fix.subj&&new RegExp(CFG.fix.re).test(String(t||"").trim());
+const isk=(w,i)=>{const q=k(w,i);if(S.sk[q])return true;if(S.kp[q]||S.done[q])return false;return kind(w,w.items[i])=="opt"&&monOf(new Date(slotDate(w,i)+"T00:00"))<monOf(new Date())};
+const tasksOn=(s,m,di)=>{const ds=addD(m,di),r=[];W.forEach(w=>{if(w.subj==s)w.items.forEach((t,i)=>{if(t&&!isk(w,i)&&slotDate(w,i)==ds)r.push({w,i,t})})});return r.sort((a,b)=>!!S.mv[k(a.w,a.i)]-!!S.mv[k(b.w,b.i)])};
+function inR(ds){return mons.includes(monOf(new Date(ds+"T00:00")))}
+function canMv(subj,ds){const m=monOf(new Date(ds+"T00:00"));return W.some(w=>w.mon==m&&w.subj==subj)}
+function fixS(){S.rm=S.rm||{on:false,time:"20:00",last:""};S.mv=S.mv||{};S.sk=S.sk||{};S.kp=S.kp||{};S.q=S.q||[];S.qa=S.qa||{};let c=0;Object.keys(S.mv).forEach(q=>{if(!canMv(q.split("|")[1],S.mv[q])){delete S.mv[q];c++}});if(c)save()}
+function mvTask(key,ds){if(!/^\d{4}-\d{2}-\d{2}$/.test(ds))return;const p=key.split("|"),orig=origK(key);if(ds==orig)delete S.mv[key];else if(canMv(p[1],ds))S.mv[key]=ds;else return;save();draw()}
+function mvUndo(key){delete S.mv[key];save();draw()}
+const lab=m=>{const d=new Date(m+"T00:00");return (d.getMonth()+1)+"/"+d.getDate()+"週"};
+let ts=null,tt=0;
+function tsShow(u){ts=u;clearTimeout(tt);tt=setTimeout(()=>{ts=null;draw()},4000)}
+function tsUndo(){if(ts)ts();ts=null;clearTimeout(tt);save();draw()}
+function tog(key){if(S.done[key])delete S.done[key];else{if(rcOpen(key))return;S.done[key]=1;tsShow(()=>delete S.done[key])}save();draw()}
+let rc=null;const CN="[①-⑳㉑-㉟]+";
+function rdQ(t,subj,sh){const L=[],ad=(ty,p)=>{if(!L.some(x=>x.t==ty&&x.p==p))L.push({s:ty=="論文"&&CFG.essaySubj?CFG.essaySubj:subj,t:ty,p,r:""})};
+ if(/ミニテスト/.test(t)){for(const m of t.matchAll(new RegExp("ミニテスト\\(基本講義("+CN+")\\)","g")))ad("ミニテスト",m[1]);for(const m of t.matchAll(new RegExp("基本講義("+CN+")＋ミニテスト","g")))ad("ミニテスト",m[1])}
+ for(const m of t.matchAll(/[RH]\d+-\d+/g))ad("論文",m[0]);
+ for(const m of t.matchAll(/(\d+)〜(\d+)問目/g)){const a=+m[1],b=+m[2];if(b>=a&&b-a<100)for(let n=a;n<=b;n++)ad("短答",String(n))}
+ const u=/〜/.test(t)?null:t.match(/過去問\s*(\d+)問/);let rg=null;if(u&&!/論文式過去問/.test(t.slice(Math.max(0,u.index-3),u.index+3))){const n=+u[1],ps=S.rec.filter(r=>r.s==subj&&r.t=="短答"&&/^\d+$/.test(r.p)).map(r=>+r.p),a=ps.length?Math.max(...ps)+1:"";rg={n,a,b:a?a+n-1:"",res:{}};const g=(sh||"").match(/(\d+)〜(\d+)問目/);if(g&&+g[2]>=+g[1]&&!ps.some(x=>x>=+g[1]&&x<=+g[2])){rg.a=+g[1];rg.b=+g[2]}}
+ return {L,rg}}
+function rcOpen(key){if(rc)return false;const p=key.split("|"),w=wk(p[0],p[1]),i=+p[2],t=w&&w.items[i];if(!t||!/過去問|ミニテスト/.test(t))return false;const {L,rg}=rdQ(t,w.subj,w.short);if(!L.length&&!rg)return false;rc={key,s:w.subj,x:t,d:slotDate(w,i),L,rg};draw();return true}
+function rcSet(j,r){const x=rc.L[j];x.r=x.r==r?"":r;draw()}
+function rcRg(){const a=+document.getElementById("rga").value,b=+document.getElementById("rgb").value;rc.rg.a=a||"";rc.rg.b=a&&!b?a+rc.rg.n-1:(b||"");draw()}
+function rcCh(n){const o=["○","△","×"],c=rc.rg.res[n]||"○";rc.rg.res[n]=o[(o.indexOf(c)+1)%3];draw()}
+function rcNums(){const g=rc&&rc.rg;if(!g||!g.a||!g.b||g.b<g.a||g.b-g.a>=100)return[];const r=[];for(let n=g.a;n<=g.b;n++)r.push(n);return r}
+function rcSave(rec){const d=iso(new Date());if(rec){rc.L.filter(x=>x.r).forEach(x=>S.rec.push({d,s:x.s,t:x.t,p:x.p,r:x.r,m:""}));rcNums().forEach(n=>S.rec.push({d,s:rc.s,t:"短答",p:String(n),r:rc.rg.res[n]||"○",m:""}))}S.done[rc.key]=1;rc=null;save();draw()}
+function rcBox(){const ns=rcNums(),sel=rc.L.filter(x=>x.r).length+ns.length;
+ return `<p class="note">${md(rc.d)}（${wd(rc.d)}）${esc(rc.s)}</p><p style="margin:0 0 10px">${esc(rc.x)}</p>
+ ${rc.L.length?`<div class="card" style="--c:var(--c3)">${rc.L.map((x,j)=>`<div class="r"><span>${x.t} ${esc(x.p)}${x.s!=rc.s?` <small>${esc(x.s)}</small>`:""}</span><span class="rs rcs">${["○","△","×"].map(r=>`<button class="${x.r==r?"a":""}" onclick="rcSet(${j},'${r}')">${r}</button>`).join("")}</span></div>`).join("")}</div>`:""}
+ ${rc.rg?`<div class="card" style="--c:var(--c3)"><b>短答 ${rc.rg.n}問</b><div class="rgr">範囲 <input id="rga" inputmode="numeric" value="${rc.rg.a}" onchange="rcRg()" aria-label="最初の番号">〜<input id="rgb" inputmode="numeric" value="${rc.rg.b}" onchange="rcRg()" aria-label="最後の番号"></div>
+  ${ns.length?`<p class="note">押すたびに ○→△→× と変わります</p><div class="chs">${ns.map(n=>{const r=rc.rg.res[n]||"○";return `<button class="chp${r!="○"?" ng":""}" onclick="rcCh(${n})">${n}${r}</button>`}).join("")}</div>`:`<p class="note">最初の番号を入れると、問題が並びます</p>`}</div>`:""}
+ <div class="g2"><button onclick="rcSave(0)">記録せず完了</button><button class="pri" onclick="rcSave(1)" ${sel?"":"disabled"}>記録して完了${sel?`（${sel}問）`:""}</button></div>`}
+function task(w,i,text,showDay,isToday,dj=i,sj=0){const on=S.done[k(w,i)];return `<div class="t ${on?"on":""} ${isToday?"today":""}" onclick="tog('${k(w,i)}')" role="checkbox" aria-checked="${!!on}" tabindex="0"><span class="ck">${on?"✓":""}</span>${showDay?`<span class="d">${DN[dj]}</span>`:""}<span class="tx">${sj?`<small class="sj" style="color:${COL[w.subj]}">${esc(w.subj)}</small>`:""}${esc(text)}${S.mv[k(w,i)]?`<button class="mk" aria-label="元の日付に戻す" onclick="event.stopPropagation();mvUndo('${k(w,i)}')">${md(baseD(w,i))}から ↩</button>`:""}</span>${fx(w,text)||showDay?"":`<button class="mvb" aria-label="日付を変更" onclick="event.stopPropagation();pkOpen('${k(w,i)}','${slotDate(w,i)}')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></button>`}<button class="mvb" aria-label="編集" onclick="event.stopPropagation();ed='${k(w,i)}';draw()"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button></div>`}
+function pct(items){const n=items.length,d=items.filter(x=>S.done[x]).length;return [d,n]}
+function todayN(){const m=wkOf(new Date()),di=(new Date().getDay()+6)%7;let a=0,c=0;SUB.forEach(s=>tasksOn(s,m,di).forEach(x=>{a++;if(!S.done[k(x.w,x.i)])c++}));S.q.forEach(x=>{if(S.qa[qid(x)]==iso(new Date())){a++;if(!x.dn)c++}});return [a,c]}
+function left(){return todayN()[1]}
+function chk(){if(!S.rm.on)return;const n=new Date(),hm=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0"),t=iso(n);
+ if(hm>=S.rm.time&&S.rm.last!=t){S.rm.last=t;save();const [a,c]=todayN(),p=pastN();if((c||p)&&window.Notification&&Notification.permission=="granted")new Notification("学習リマインド",{body:[a?"今日の予定"+a+"件、未完了"+c+"件":"",p?"過去の未完了"+p+"件":""].filter(Boolean).join("／")})}}
+async function rmOn(){if(!window.Notification){alert("このブラウザは通知に対応していません。下のカレンダー登録をお使いください");return}
+ const p=await Notification.requestPermission();S.rm.on=p=="granted";if(!S.rm.on)alert("通知が許可されていません。ブラウザの設定で許可してください");save();draw()}
+function rmOff(){S.rm.on=false;save();draw()}
+function rmTime(v){S.rm.time=v||"20:00";S.rm.last="";save()}
+function rmTest(){if(window.Notification&&Notification.permission=="granted")new Notification("テスト通知",{body:"通知は正常に届いています"});else alert("先に通知をオンにしてください")}
+function ics(){const t=S.rm.time.replace(":","")+"00",d=iso(new Date()).replace(/-/g,"");
+ const x=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//kantei-planner//JA","BEGIN:VEVENT","UID:kantei-daily@planner","DTSTAMP:"+d+"T000000","DTSTART:"+d+"T"+t,"DTEND:"+d+"T"+t,"RRULE:FREQ=DAILY;UNTIL="+CFG.end.replace(/-/g,"")+"T235959","SUMMARY:今日の学習予定を確認","BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:学習プランナーで今日の予定を確認","TRIGGER:PT0S","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+ const a=document.createElement("a");a.href="data:text/calendar;charset=utf-8,"+encodeURIComponent(x);a.download="study-reminder.ics";a.click()}
+function over(){const t=iso(new Date()),r={};W.forEach(w=>w.items.forEach((x,i)=>{if(!x||S.done[k(w,i)]||isk(w,i)||fx(w,x))return;const d=slotDate(w,i);if(d<t)(r[d]=r[d]||[]).push({w,i,x})}));return Object.keys(r).sort().map(d=>[d,r[d]])}
+const wd=ds=>DN[(new Date(ds+"T00:00").getDay()+6)%7];
+function pkOpen(key,cur){pk={key,cur};const [a,b]=alR(),m=cur.slice(0,7);pw=m<a?a:m>b?b:m;draw()}
+function pkMon(n){const d=new Date(+pw.slice(0,4),+pw.slice(5,7)-1+n,1),m=iso(d).slice(0,7),[a,b]=alR();if(m<a||m>b)return;pw=m;draw()}
+function pkPick(ds){const p=pk;pk=null;if(p&&p.key=="nw"){nw=ds;draw()}else if(p&&p.key=="ed"){mvTask(ed,ds);draw()}else if(p&&p.key)mvTask(p.key,ds);else draw()}
+function pkClose(){pk=null;draw()}
+function pkBox(){if(!pk)return"";const t=iso(new Date()),[ra,rb]=alR(),y=+pw.slice(0,4),mo=+pw.slice(5,7),st=(new Date(y,mo-1,1).getDay()+6)%7,nD=new Date(y,mo,0).getDate();
+  let g=DN.map(d=>`<div class="pkc">${d}</div>`).join("")+"<div></div>".repeat(st);
+  for(let d=1;d<=nD;d++){const ds=pw+"-"+String(d).padStart(2,"0"),ok=inR(ds),m=monOf(new Date(ds+"T00:00")),j=(new Date(ds+"T00:00").getDay()+6)%7,n=ok?SUB.reduce((a,s)=>a+tasksOn(s,m,j).length,0)+S.q.filter(x=>S.qa[qid(x)]==ds).length:0;
+   g+=`<button class="pkd${ds==pk.cur?" cur":""}${ds==t?" td":""}" onclick="pkPick('${ds}')" ${ok?"":"disabled"} aria-label="${mo}月${d}日 予定${n}件"><b>${d}</b><small>${"•".repeat(Math.min(n,3))}</small></button>`}
+  return `<div class="pkbg" onclick="pkClose()"></div><div class="pk"><div class="pkh"><button class="pkt" onclick="pkPick('${t}')" ${inR(t)?"":"disabled"}>今日</button><div class="pkw"><button class="pkn" onclick="pkMon(-1)" ${pw<=ra?"disabled":""} aria-label="前の月">‹</button><span>${y}年${mo}月</span><button class="pkn" onclick="pkMon(1)" ${pw>=rb?"disabled":""} aria-label="次の月">›</button></div></div><div class="pkr">${g}</div><div class="pkf"><button onclick="pkClose()">閉じる</button></div></div>`}
+function kind(w,t){t=String(t||"").trim();if(fx(w,t))return"fix";for(const [kd,ps] of CFG.kinds)if(ps.some(p=>new RegExp(p).test(t)))return kd;return CFG.kindDefault}
+function rbItems(m,all){const r=[];W.forEach(w=>w.items.forEach((t,i)=>{if(!t)return;const kd=kind(w,t);if(kd=="fix"&&!all)return;const d=slotDate(w,i);if(monOf(new Date(d+"T00:00"))!=m)return;r.push({w,i,t,d,kd,key:k(w,i),sk:isk(w,i)})}));return r.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:SUB.indexOf(a.w.subj)-SUB.indexOf(b.w.subj))}
+function skTog(key){const p=key.split("|"),w=wk(p[0],p[1]),i=+p[2];if(isk(w,i)){delete S.sk[key];if(isk(w,i))S.kp[key]=1}else{S.sk[key]=1;delete S.kp[key]}save();draw()}
+function skAll(m,kd){rbItems(m).filter(x=>x.kd==kd&&!x.sk).forEach(x=>{S.sk[x.key]=1});save();draw()}
+function rbEnd(m){S.rbd=m;save();draw()}
+function rbBan(m){return mons.includes(monOf(new Date()))&&S.rbd!==m?`<div class="card" style="--c:var(--acc)"><button class="ovh" onclick="alRev()"><b>今週の予定を立て直す</b><span>開く</span></button></div>`:""}
+function rbRow(x){const can=x.kd=="pick"||x.kd=="opt",mv=!(x.kd=="keep"||x.kd=="fix"||x.sk);
+ return `<div class="t ed${x.sk?" off":""}${S.done[x.key]?" on":""}${x.d==iso(new Date())?" today":""}">${x.sk?"":`<button class="ck rck" role="checkbox" aria-checked="${!!S.done[x.key]}" aria-label="完了" onclick="tog('${x.key}')">${S.done[x.key]?"✓":""}</button>`}<span class="d">${wd(x.d)}</span><span class="tx"><small class="sj" style="color:${COL[x.w.subj]}">${esc(x.w.subj)}</small>${esc(x.t)}${S.mv[x.key]?`<button class="mk" aria-label="元の日付に戻す" onclick="mvUndo('${x.key}')">${md(baseD(x.w,x.i))}から ↩</button>`:""}</span>${mv?`<button class="mvb" aria-label="日付を変更" onclick="pkOpen('${x.key}','${x.d}')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></button>`:""}${can?`<button class="rbt" onclick="skTog('${x.key}')">${x.sk?"戻す":"外す"}</button>`:""}<button class="rbt" onclick="ed='${x.key}';draw()">編集</button></div>`}
+function pastN(){return over().reduce((a,[,l])=>a+l.length,0)}
+function ovBox(){const g=over();if(!g.length)return'<p class="empty">過去の未完了はありません</p>';
+  let h=`<button class="adb" onclick="ad=true;AS.clear();draw()">空いている土日に振り分け</button><div class="card" style="--c:var(--warn)">`;
+  g.forEach(([d,l])=>{h+=`<h4 class="gh">${md(d)}（${DN[(new Date(d+"T00:00").getDay()+6)%7]}）</h4>`+l.map(y=>task(y.w,y.i,y.x,0,0,y.i,1)).join("")});
+  return h+"</div>"}
+function hub(m){const n=pastN(),a=todayN()[0],c=left(),R=[];
+ if(mons.includes(monOf(new Date()))&&S.rbd!==m)R.push(["見直す","alRev()"]);
+ if(n)R.push([`未完了 ${n} ›`,"ov=true;draw()"]);
+ if(!a&&!R.length)return"";
+ return `<div class="hub"><span>${a?`今日 未完了${c}/${a}`:"今日 予定なし"}</span>${R.map(([t,f])=>`<button class="hb" onclick="${f}">${t}</button>`).join("")}</div>`}
+let wx=new Set();
+function wkView(m){
+ const isNow=m==monOf(new Date()),td=(new Date().getDay()+6)%7;let all=[];
+ let h="";
+ let b="",dn="",nd=0;for(let j=0;j<7;j++){let r="";SUB.forEach(s=>tasksOn(s,m,j).forEach(x=>{all.push(k(x.w,x.i));const t=task(x.w,x.i,x.t,1,isNow&&j==td,j,1);if(S.done[k(x.w,x.i)]){dn+=t;nd++}else r+=t}));
+  if(r)b+=`<h4 class="gh dh${isNow&&j==td?" tdh":""}">${DN[j]} ${md(addD(m,j))}${isNow&&j==td?"（今日）":""}</h4>`+r}
+ if(nd){const o=wx.has(m);b+=`<button class="ovh wdn" onclick="wx.has('${m}')?wx.delete('${m}'):wx.add('${m}');draw()"><span>完了 ${nd}件</span><span>${o?"閉じる":"›"}</span></button>`+(o?dn:"")}
+ h+=`<div class="card wk" style="--c:var(--acc)">${b||'<div class="empty">予定なし</div>'}</div>`;
+ h+=qaCard(m,isNow);
+ const [d,n]=pct(all);
+ return `<div class="nav"><b style="text-align:left">${lab(m)}${isNow?"（今週）":""} <small class="wpc">${d}/${n}</small></b></div><div class="bar wbar"><i style="width:${n?d/n*100:0}%"></i></div>`+h}
+function today(){const m=wkOf(new Date());
+ if(!S.plan)return `<div class="card" style="--c:var(--ng)"><h3>予定データが見つかりません</h3><p class="note">☰ → バックアップ →［読み込む］で、書き出したJSONを読み込んでください。</p><button onclick="S.plan=[];save();init();draw()" style="width:100%">空の予定表で始める</button></div>`;
+ if(!W.some(w=>w.items.some(Boolean)))return `<div class="card" style="--c:var(--acc)"><h3>はじめに</h3><p class="note">学習の予定を入れて始めましょう。</p><button class="pri" onclick="document.getElementById('ix0').click()" style="width:100%">Excelから予定を取り込む</button><button onclick="expX()" style="width:100%;margin-top:8px">Excelのひな形を書き出す</button><button onclick="nwOpen(iso(new Date()))" style="width:100%;margin-top:8px">予定を1件ずつ追加する</button><input type="file" id="ix0" accept=".xlsx,.xls" hidden onchange="impX(this)"></div>`;
+ return hub(m)+(mons.includes(monOf(new Date()))?"":`<p class="note">今日は予定表の範囲外です（${lab(m)}を表示）</p>`)+wkView(m)}
+function wkRev(m){const isNow=m==monOf(new Date()),L=rbItems(m,1);
+ const L2=CFG.kindLabel,T={must:[L2.must,"var(--acc)"],pick:[L2.pick,"var(--sub)"],opt:[L2.opt,"var(--line)"],keep:[L2.keep,"var(--line)"],fix:[L2.fix,"var(--line)"]};
+ const [d,n]=pct(L.filter(x=>!x.sk).map(x=>x.key));
+ let h=`<h4 class="gh">${lab(m)}${isNow?"（今週）":""} <small class="wpc">${d}/${n}</small></h4>`;
+ ["must","pick","opt","keep","fix"].forEach(kd=>{const g=L.filter(x=>x.kd==kd);if(!g.length)return;
+  h+=`<div class="card" style="--c:${T[kd][1]}"><h4 class="gh">${T[kd][0]}（${g.length}件）${kd=="opt"&&g.some(x=>!x.sk)?`<button class="gsel" onclick="skAll('${m}','opt')">まとめて外す</button>`:""}</h4>${g.map(rbRow).join("")}</div>`});
+ if(!L.length)h+=`<div class="card"><div class="empty">予定なし</div></div>`;
+ return h+(S.rbd===m?`<p class="note">この週は見直し済みです</p>`:`<button class="pri rbend" onclick="rbEnd('${m}')">見直しを終える</button>`)}
+function alRev(){alOpen();alv="w";draw();setTimeout(()=>{const e=document.querySelector("#als .seg");if(e)e.scrollIntoView()},0)}
+function cnt(r,i){return S.rec.slice(0,i+1).filter(x=>x.s==r.s&&x.t==r.t&&x.p==r.p).length}
+function needs(){const last={};S.rec.forEach(r=>last[r.s+"|"+r.t+"|"+r.p]=r);return Object.values(last).filter(r=>r.r!="○")}
+let rv=(()=>{try{return localStorage.getItem("kp-rv")||"rec"}catch(e){return"rec"}})();
+function rvSet(v){rv=v;try{localStorage.setItem("kp-rv",v)}catch(e){}draw()}
+function rec(){const sw=`<div class="seg">${[["rec","記録"],["q","問題データ"]].map(([v,t])=>`<button class="${rv==v?"a":""}" onclick="rvSet('${v}')">${t}</button>`).join("")}</div>`;if(rv=="q")return sw+(adC().some(x=>x.g=="q")?`<button class="adb" onclick="ad=true;AS.clear();draw()">空いている土日に振り分け</button>`:"")+qBox();
+ let h=sw+`<div class="card" style="--c:var(--c1)"><h3>過去問を記録</h3><div class="g2"><select id="rs">${SUB.map(s=>`<option>${s}</option>`).join("")}</select><select id="rt">${CFG.recTypes.map(t=>`<option>${esc(t)}</option>`).join("")}</select></div>
+ <input id="rp" placeholder="問題（短答=842 / 論文=R5-1）" inputmode="text"><div class="rs">${["○","△","×"].map(x=>`<button class="${res==x?"a":""}" onclick="res='${x}';draw()">${x}</button>`).join("")}</div>
+ <input id="rm" placeholder="メモ（任意）"><button class="pri" onclick="add()">記録する</button></div>`;
+ const nd=needs();
+ h+=`<h2>要復習（${nd.length}）</h2>`+(nd.length?`<div class="card" style="--c:var(--ng)">${nd.map(r=>`<div class="r"><span>${r.s} ${r.t} ${esc(r.p)}</span><span class="tag">${r.r}</span></div>`).join("")}</div>`:`<p class="empty">なし</p>`);
+ let rows=SUB.flatMap(s=>CFG.recTypes.map(t=>{const a=S.rec.filter(r=>r.s==s&&r.t==t);if(!a.length)return"";const u=new Set(a.map(r=>r.p)).size;return `<tr><td>${s}${t}</td><td>${a.length}</td><td>${u}</td><td>${Math.round(a.filter(r=>r.r=="○").length/a.length*100)}%</td></tr>`}).join(""));
+ h+=`<h2>集計</h2><div class="card sc" style="--c:var(--c3)">${rows?`<table><tr><th></th><th>延べ</th><th>問題数</th><th>○率</th></tr>${rows}</table>`:'<p class="empty">まだ記録がありません</p>'}</div>`;
+ h+=`<h2>履歴</h2><div class="card" style="--c:var(--sub)">${S.rec.length?S.rec.map((r,i)=>[r,i]).reverse().slice(0,40).map(([r,i])=>`<div class="r"><span>${r.d.slice(5)} ${r.s} ${esc(r.p)} <small>${cnt(r,i)}回目 ${esc(r.m)}</small></span><span>${r.r} <a href="#" onclick="del(${i});return false" style="color:var(--sub)">削除</a></span></div>`).join(""):'<p class="empty">なし</p>'}</div>`;
+ return h}
+function add(){const p=document.getElementById("rp").value.trim();if(!p){document.getElementById("rp").focus();return}
+ S.rec.push({d:iso(new Date()),s:rs.value,t:rt.value,p:p.toUpperCase(),r:res,m:rm.value});save();draw()}
+function del(i){S.rec.splice(i,1);save();draw()}
+const QT=CFG.qTypes,QH=["科目","種類","番号","内容（任意）","講義","章","済","メモ"];let qo=false;
+const qid=x=>x.s+"|"+x.t+"|"+x.n;
+function qParse(wb){const nm=wb.SheetNames.find(n=>/問題/.test(n)&&!/例|説明/.test(n))||wb.SheetNames[0];const R=XLSX.utils.sheet_to_json(wb.Sheets[nm],{header:1,raw:false,defval:""});
+ const hi=R.findIndex(r=>r.includes("科目")&&r.includes("種類")&&r.includes("番号"));if(hi<0)throw 0;const H=R[hi].map(x=>String(x).trim());
+ const g=(r,n)=>{const i=H.findIndex(x=>x.startsWith(n));return i<0?"":String(r[i]??"").trim()};
+ return R.slice(hi+1).map(r=>({s:g(r,"科目"),t:g(r,"種類"),n:g(r,"番号"),c:g(r,"内容"),l:g(r,"講義"),ch:g(r,"章"),dn:g(r,"済")?1:0,m:g(r,"メモ")})).filter(x=>x.s&&x.t&&x.n)}
+function qImp(el){const f=el.files[0];if(!f)return;if(!window.XLSX){alert("Excelの読み込みにはネット接続が必要です");return}
+ const r=new FileReader();r.onload=()=>{let out;try{out=qParse(XLSX.read(r.result,{type:"array"}));if(!out.length)throw 0}catch(e){alert("取り込めませんでした。見出し行に「科目・種類・番号」がある表か確認してください（問題データのフォーマットが基準です）");return}
+  const M=new Map(S.q.map(x=>[qid(x),x])),nw=out.filter(x=>!M.has(qid(x))).length;
+  if(!confirm("問題データ "+out.length+"問を取り込みます（新規"+nw+"問・更新"+(out.length-nw)+"問）。アプリで付けた「済」はそのまま残ります。よろしいですか？"))return;
+  out.forEach(x=>{const e=M.get(qid(x));if(e){Object.assign(e,{c:x.c,l:x.l,ch:x.ch,m:x.m});e.dn=e.dn||x.dn}else{S.q.push(x);M.set(qid(x),x)}});save();draw()};r.readAsArrayBuffer(f);el.value=""}
+function qExp(){if(!window.XLSX){alert("Excelの書き出しにはネット接続が必要です");return}
+ const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([QH,...S.q.map(x=>[x.s,x.t,x.n,x.c,x.l,x.ch,x.dn?"済":"",x.m])]),"問題データ");XLSX.writeFile(wb,"question-data-"+iso(new Date())+".xlsx")}
+function qAdd(){const v=id=>document.getElementById(id).value.trim(),x={s:v("qs"),t:v("qt"),n:v("qn"),c:"",l:v("ql"),ch:v("qc"),dn:0,m:""};
+ if(!x.n){document.getElementById("qn").focus();return}if(S.q.some(y=>qid(y)==qid(x))){alert("同じ科目・種類・番号の問題がすでにあります");return}S.q.push(x);save();draw()}
+function qDn(i){const x=S.q[i];x.dn=x.dn?0:1;if(x.dn)tsShow(()=>{x.dn=0});save();draw()}
+function qDel(i){if(confirm(S.q[i].s+" "+S.q[i].t+" "+S.q[i].n+" を削除しますか？")){delete S.qa[qid(S.q[i])];S.q.splice(i,1);save();draw()}}
+function qBox(){const ss=[...new Set([...SUB,...CFG.extraSubj,...S.q.map(x=>x.s)])];
+ const rows=ss.flatMap(s=>[...new Set([...QT,...S.q.map(x=>x.t)])].map(t=>{const a=S.q.filter(x=>x.s==s&&x.t==t);return a.length?`<tr><td>${esc(s)} ${esc(t)}</td><td>${a.length}</td><td>${a.filter(x=>!x.dn).length}</td></tr>`:""})).join("");
+ let h=`<div class="card" style="--c:var(--c3)"><h3>問題データ</h3><p class="note">過去問・ミニテストなどの一覧です。下で1問ずつ追加するか、いちばん下のExcelから取り込めます。同じ科目・種類・番号は上書きされ、消えることはありません。</p>
+ ${rows?`<table><tr><th></th><th>全部</th><th>未消化</th></tr>${rows}</table>`:'<p class="empty">まだありません</p>'}
+
+ <h4 class="gh">1問追加</h4><div class="g2"><select id="qs" aria-label="科目">${ss.map(s=>`<option>${esc(s)}</option>`).join("")}</select><select id="qt" aria-label="種類">${QT.map(t=>`<option>${t}</option>`).join("")}</select></div>
+ <input id="qn" placeholder="番号（R5-1 / 842 / ③ など）"><div class="g2"><input id="ql" placeholder="講義（任意）"><input id="qc" placeholder="章（任意）"></div><button class="pri" onclick="qAdd()">追加する</button>`;
+ if(S.q.length)h+=`<button onclick="qo=!qo;draw()" style="width:100%;margin-top:8px">${qo?"一覧を閉じる":"一覧を開く（"+S.q.length+"問）"}</button>`;
+ if(qo)h+=S.q.map((x,i)=>`<div class="r"><span>${esc(x.s)} ${esc(x.t)} ${esc(x.n)} <small>${esc([x.l,x.ch].filter(Boolean).join("・"))}</small></span><span style="white-space:nowrap"><button class="mk" onclick="qDn(${i})">${x.dn?"済":"未"}</button> <button class="mk" onclick="qDel(${i})" aria-label="削除">✕</button></span></div>`).join("");
+ return h+`<div class="g2" style="margin-top:12px"><button onclick="qExp()">Excelに書き出す</button><button onclick="document.getElementById('iq').click()">Excelから取り込む</button></div><input type="file" id="iq" accept=".xlsx,.xls" hidden onchange="qImp(this)"></div>`}
+let al=false,alx=new Set(),alm="",ald="",alv="d";
+const alR=()=>[mons[0].slice(0,7),addD(mons[mons.length-1],6).slice(0,7)];
+function alOpen(){const t=iso(new Date());ald=inR(t)?t:mons[0];alm=ald.slice(0,7);alv="d";al=true;draw()}
+function alMo(n){const d=new Date(+alm.slice(0,4),+alm.slice(5,7)-1+n,1),m=iso(d).slice(0,7),[a,b]=alR();if(m<a||m>b)return;alm=m;draw()}
+function alBox(){const I=mons.flatMap(m=>rbItems(m,1)),A=I.filter(x=>!x.sk),nd=A.filter(x=>S.done[x.key]).length,t=iso(new Date()),[ra,rb]=alR();
+ const y=+alm.slice(0,4),mo=+alm.slice(5,7),st=(new Date(y,mo-1,1).getDay()+6)%7,nD=new Date(y,mo,0).getDate();
+ let g=DN.map(d=>`<div class="ch">${d}</div>`).join("")+"<div></div>".repeat(st);
+ for(let d=1;d<=nD;d++){const ds=alm+"-"+String(d).padStart(2,"0"),L=A.filter(x=>x.d==ds),Q=S.q.filter(x=>S.qa[qid(x)]==ds),n=L.filter(x=>!S.done[x.key]).length+Q.filter(x=>!x.dn).length,tot=L.length+Q.length;
+  g+=`<button class="cd${ds==t?" td":""}${ds==ald?" sel":""}${inR(ds)?"":" out"}" onclick="ald='${ds}';draw()" aria-label="${mo}月${d}日 未完了${n}件"><b>${d}</b><small class="${n?"":"ok"}">${tot?(n||"✓"):""}</small></button>`}
+ const L=I.filter(x=>x.d==ald),op=L.filter(x=>!S.done[x.key]),dn=L.filter(x=>S.done[x.key]),Q=S.q.map((x,i)=>[x,i]).filter(([x])=>S.qa[qid(x)]==ald),o=alx.has(ald);
+ const qr=([x,i])=>`<div class="t ed${x.dn?" off":""}"><span class="d">${wd(ald)}</span><span class="tx"><small class="sj" style="color:${COL[x.s]||"var(--sub)"}">${esc(x.s)}</small>${esc(x.t+" "+x.n)}</span><button class="rbt" onclick="qDn(${i})">${x.dn?"未に戻す":"済にする"}</button><button class="rbt" onclick="qUn(${i})">取り消す</button></div>`;
+ return `<div class="card" style="--c:var(--c2)"><b>完了 ${nd} / ${A.length}件</b><div class="bar"><i style="width:${A.length?nd/A.length*100:0}%"></i></div><p class="note">日付の下の数字は未完了の件数、✓はその日が全部完了です。日付を押すと、下にその日の予定が出ます。</p></div>
+ <div class="nav"><button onclick="alMo(-1)" ${alm<=ra?"disabled":""} aria-label="前の月">‹</button><b>${y}年${mo}月</b><button onclick="alMo(1)" ${alm>=rb?"disabled":""} aria-label="次の月">›</button></div>
+ <div class="cal">${g}</div>
+ <div class="seg">${[["d","この日"],["w","この週"]].map(([v,t])=>`<button class="${alv==v?"a":""}" onclick="alv='${v}';draw()">${t}</button>`).join("")}</div>${alv=="w"?wkRev(monOf(new Date(ald+"T00:00"))):`<div class="card" style="--c:var(--acc)"><h4 class="gh">${md(ald)}（${wd(ald)}）</h4>${op.map(rbRow).join("")}${Q.map(qr).join("")}${op.length||Q.length?"":'<div class="empty">未完了の予定はありません</div>'}
+ ${dn.length?`<button class="ovh" onclick="alx.has('${ald}')?alx.delete('${ald}'):alx.add('${ald}');draw()"><span>完了済み ${dn.length}件</span><span>${o?"閉じる":"開く"}</span></button>${o?dn.map(rbRow).join(""):""}`:""}<button onclick="nwOpen('${ald}')" style="width:100%;margin-top:10px">＋ この日に予定を追加</button></div>`}`}
+let nw=null;
+let nwS="",nwT="",nwN="";
+function nwOpen(d){nw=inR(d)?d:mons[0];nwS="";nwT="";nwN="";draw()}
+function nwKeep(){nwS=document.getElementById("ns").value;nwN=document.getElementById("nsn").value;nwT=document.getElementById("nt").value}
+function nwBox(){return `<button class="nwd" onclick="nwKeep();pkOpen('nw','${nw}')" aria-label="日付を変える">${md(nw)}（${wd(nw)}）<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></button>${(()=>{const L=[...new Set([...SUB,...CFG.extraSubj])];return `<select id="ns" aria-label="科目" ${L.length?"":"hidden"} onchange="document.getElementById('nsn').hidden=this.value!='__new'">${L.map(s=>`<option${s==nwS?" selected":""}>${esc(s)}</option>`).join("")}<option value="__new"${!L.length||nwS=="__new"?" selected":""}>＋ 新しい科目…</option></select><input id="nsn" value="${esc(nwN)}" placeholder="新しい科目の名前" aria-label="新しい科目の名前" ${L.length&&nwS!="__new"?"hidden":""}>`})()}
+ <textarea id="nt" rows="4" placeholder="例：論文式過去問 R5-1" aria-label="予定の内容">${esc(nwT)}</textarea><p class="note">1行に1つの予定です。複数行で、まとめて追加できます。</p>
+ <div class="g2"><button onclick="nw=null;draw()">やめる</button><button class="pri" onclick="nwSave()">追加</button></div>`}
+function nwSave(){const L=document.getElementById("nt").value.split("\n").map(x=>x.trim()).filter(Boolean),sv=document.getElementById("ns").value,s=sv=="__new"?document.getElementById("nsn").value.trim():sv;if(!s){document.getElementById("nsn").focus();return}if(!L.length){document.getElementById("nt").focus();return}
+ edPlan();const m=monOf(new Date(nw+"T00:00")),j=(new Date(nw+"T00:00").getDay()+6)%7;
+ if(!SUB.includes(s))mons.forEach(x=>S.plan.push({mon:x,subj:s,items:Array(7).fill(null),done:Array(7).fill(false),short:""}));
+ const w=S.plan.find(x=>x.mon==m&&x.subj==s);L.forEach(t=>{if(!w.items[j])w.items[j]=t;else{const n=w.items.length;w.items.push(t);w.done.push(false);w.dy=w.dy||{};w.dy[n]=j}});
+ nw=null;save();init();draw()}
+let ed=null;
+function edW(key){const p=key.split("|");return [wk(p[0],p[1]),+p[2]]}
+function edPlan(){if(!S.plan){S.plan=JSON.parse(JSON.stringify(W));init()}}
+let edT=null;
+function edBox(){const [w,i]=edW(ed);if(!w||!w.items[i])return"";const d=slotDate(w,i),tv=edT&&edT.k==ed?edT.v:w.items[i];
+ return `${fx(w,w.items[i])?`<p class="note">${md(d)}（${wd(d)}）・${esc(w.subj)}</p>`:`<button class="nwd" onclick="edT={k:ed,v:document.getElementById('et').value};pkOpen('ed','${d}')" aria-label="日付を変える"><span>${md(d)}（${wd(d)}）・${esc(w.subj)}</span><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></button>`}${S.mv[ed]?`<button class="mk" style="margin:-2px 0 8px" onclick="edT={k:ed,v:document.getElementById('et').value};mvUndo(ed)">${md(baseD(w,i))}から ↩</button>`:""}<textarea id="et" rows="5" aria-label="予定の内容">${esc(tv)}</textarea>
+ <p class="note">1行に1つの予定です。改行すると、同じ日の別々の予定に分かれます（分けた分は未完了から始まります）。</p>
+ ${w.items[i].includes("／")?`<button onclick="et.value=et.value.split('／').map(s=>s.trim()).join('\\n')" style="width:100%;margin-bottom:8px">「／」の位置で行を分ける</button>`:""}
+ <div class="g2"><button onclick="ed=null;edT=null;draw()">やめる</button><button class="pri" onclick="edSave()">保存</button></div>
+ <button onclick="edDel()" style="width:100%;margin-top:16px;color:var(--ng)">この予定を削除</button>`}
+function edSave(){edT=null;const L=document.getElementById("et").value.split("\n").map(s=>s.trim()).filter(Boolean);if(!L.length){edDel();return}
+ const key=ed;edPlan();const [w,i]=edW(key);w.items[i]=L[0];
+ L.slice(1).forEach(t=>{const n=w.items.length;w.items.push(t);w.done.push(false);w.dy=w.dy||{};w.dy[n]=i<7?i:w.dy[i];if(S.mv[key])S.mv[k(w,n)]=S.mv[key]});
+ ed=null;save();init();draw()}
+function edDel(){edT=null;if(!confirm("この予定を削除します。元に戻せません。よろしいですか？"))return;const key=ed;edPlan();const [w,i]=edW(key);w.items[i]=null;["done","mv","sk"].forEach(n=>delete S[n][key]);ed=null;save();init();draw()}
+let ad=false,AS=new Set(),AL=[];
+function freeDays(){const t=iso(new Date()),u=Object.values(S.qa),r=[];mons.forEach(m=>[5,6].forEach(j=>{const d=addD(m,j);if(d<=t||u.includes(d))return;if(SUB.flatMap(s=>tasksOn(s,m,j)).every(x=>kind(x.w,x.t)=="opt"))r.push(d)}));return r}
+function adC(){const t=iso(new Date());return [...over().flatMap(([d,l])=>l.map(y=>({id:"p:"+k(y.w,y.i),g:"p",d,s:y.w.subj,x:y.x}))),...S.q.filter(x=>!x.dn&&!(S.qa[qid(x)]>=t)).map(x=>({id:"q:"+qid(x),g:"q",s:x.s,x:x.t+" "+x.n,sub:[x.l,x.ch].filter(Boolean).join("・")}))]}
+function adPlan(){const L=adC().filter(x=>AS.has(x.id)),F=freeDays();return {P:L.slice(0,F.length).map((x,i)=>[F[i],x]),rest:Math.max(L.length-F.length,0),n:F.length}}
+function adTog(i){const id=AL[i].id;AS.has(id)?AS.delete(id):AS.add(id);draw()}
+function adAll(g,on){AL.filter(x=>x.g==g).forEach(x=>on?AS.add(x.id):AS.delete(x.id));draw()}
+function adGo(){const {P}=adPlan();P.forEach(([d,x])=>{const m=monOf(new Date(d+"T00:00")),j=(new Date(d+"T00:00").getDay()+6)%7;SUB.forEach(s=>tasksOn(s,m,j).forEach(y=>{if(kind(y.w,y.t)=="opt")S.sk[k(y.w,y.i)]=1}));if(x.g=="p")S.mv[x.id.slice(2)]=d;else S.qa[x.id.slice(2)]=d});AS.clear();ad=false;save();draw()}
+function qUn(i){delete S.qa[qid(S.q[i])];save();draw()}
+function adBan(){return adC().length?`<div class="card" style="--c:var(--c3)"><button class="ovh" onclick="ad=true;AS.clear();draw()"><b>空いている土日に振り分け</b><span>開く</span></button></div>`:""}
+function adBox(){AL=adC();const {P,rest,n}=adPlan(),row=(x,i)=>{const on=AS.has(x.id);return `<div class="t${on?" sel":""}" onclick="adTog(${i})" role="checkbox" aria-checked="${on}" tabindex="0"><span class="ck">${on?"✓":""}</span><span class="tx"><small class="sj" style="color:${COL[x.s]||"var(--sub)"}">${esc(x.s)}</small>${esc(x.x)}${x.d?` <small>${md(x.d)}（${wd(x.d)}）の分</small>`:""}${x.sub?` <small>${esc(x.sub)}</small>`:""}</span></div>`};
+ let h=`<p class="note">選んだものを、予定のない土日に1日1件ずつ、日付の早い順に入れます。「消してよい」（短答過去問・今週分 復習）だけの日も空きとみなし、入れた日のそれらは外します。</p>`;
+ [["p","過去の未完了"],["q","問題データ（未消化）"]].forEach(([g,t])=>{const l=AL.map((x,i)=>[x,i]).filter(([x])=>x.g==g);if(!l.length)return;const all=l.every(([x])=>AS.has(x.id));
+  h+=`<div class="card" style="--c:${g=="p"?"var(--warn)":"var(--c3)"}"><h4 class="gh">${t}（${l.length}件）<button class="gsel" onclick="adAll('${g}',${!all})">${all?"解除":"全選択"}</button></h4>${l.map(([x,i])=>row(x,i)).join("")}</div>`});
+ h+=`<h4 class="gh">振り分け案（空いている土日 ${n}日）</h4>`+(P.length?`<div class="card" style="--c:var(--acc)">${P.map(([d,x])=>`<div class="r"><span>${md(d)}（${wd(d)}）</span><span>${esc(x.s)} ${esc(x.x)}</span></div>`).join("")}</div>`:`<p class="empty">${n?"上で選ぶと、ここに案が出ます":"空いている土日がありません"}</p>`)+(rest?`<p class="note">日が足りないため、${rest}件は入りません</p>`:"");
+ return h+`<div class="g2"><button onclick="ad=false;draw()">やめる</button><button class="pri" onclick="adGo()" ${P.length?"":"disabled"}>振り分ける（${P.length}件）</button></div>`}
+function qaCard(m,isNow){const t=iso(new Date()),Q=S.q.map((x,i)=>[x,i,S.qa[qid(x)]]).filter(([,,d])=>d&&monOf(new Date(d+"T00:00"))==m).sort((a,b)=>a[2]<b[2]?-1:1);if(!Q.length)return"";
+ return `<div class="card" style="--c:var(--c3)"><h3>振り分けた問題</h3>${Q.map(([x,i,d])=>`<div class="t ${x.dn?"on":""} ${isNow&&d==t?"today":""}" onclick="qDn(${i})" role="checkbox" aria-checked="${!!x.dn}" tabindex="0"><span class="ck">${x.dn?"✓":""}</span><span class="d">${wd(d)}</span><span class="tx"><small class="sj" style="color:${COL[x.s]||"var(--sub)"}">${esc(x.s)}</small>${esc(x.t+" "+x.n)}<button class="mk" aria-label="振り分けを取り消す" onclick="event.stopPropagation();qUn(${i})">取り消す ↩</button></span></div>`).join("")}</div>`}
+function more(){
+ const [d,n]=pct(W.flatMap(w=>w.items.map((t,i)=>t?k(w,i):null).filter(Boolean)));
+ return sbBox()+`<div class="card" style="--c:#d9a94f"><h3>全体の進捗</h3><div class="bar"><i style="width:${d/n*100}%"></i></div><p class="note">${d}/${n} 完了（全${mons.length}週）</p></div>
+ <div class="card" style="--c:var(--c1)"><h3>バックアップ</h3><p class="note">データはこの端末のブラウザに保存されます。機種変更前に書き出してください。</p>
+ <div class="g2"><button onclick="ex()">書き出す</button><button onclick="document.getElementById('im').click()">読み込む</button></div><input type="file" id="im" accept=".json" hidden onchange="imp(this)"></div>
+ <div class="card" style="--c:var(--c2)"><h3>予定をExcelで更新</h3>
+ <p class="note">①「書き出す」でExcelを作成 → ②週ごとの予定を編集 → ③「取り込む」で一括反映。週を増やす・科目を追加するのも行を足すだけです。最初のExcel（学習スケジュール）もそのまま取り込めます。</p>
+ <div class="g2"><button onclick="expX()">Excelに書き出す</button><button class="pri" onclick="document.getElementById('ix').click()">Excelから取り込む</button></div>
+ <input type="file" id="ix" accept=".xlsx,.xls" hidden onchange="impX(this)"><button onclick="resetPlan()" style="width:100%;margin-top:8px;color:var(--ng)">予定をすべて消す</button></div>
+ <div class="card" style="--c:var(--warn)"><h3>リマインド</h3>
+ <p class="note">毎日この時刻に、今日の未完了または過去の未完了があれば通知します（固定の過去問は数えません）。通知はアプリ（ブラウザ）を開いている間と、開いた時に届きます。</p>
+ <input type="time" value="${S.rm.time}" onchange="rmTime(this.value)" aria-label="通知時刻">
+ <div class="g2">${S.rm.on?'<button onclick="rmOff()">通知をオフ</button><button onclick="rmTest()">テスト通知</button>':'<button class="pri" onclick="rmOn()" style="grid-column:1/3">通知をオンにする</button>'}</div>
+ <p class="note">閉じていても確実に届けたい場合は、カレンダーに毎日の通知を登録できます（${CFG.end.replace(/-0?/g,"/")}まで）。</p><button onclick="ics()" style="width:100%">カレンダーに登録（.ics）</button></div>
+ <div class="card" style="--c:var(--sub)"><h3>表示</h3><div class="g2"><button onclick="th('light')">ライト</button><button onclick="th('dark')">ダーク</button></div></div>`}
+function th(v){document.documentElement.dataset.theme=v}
+function ex(){const a=document.createElement("a");a.href="data:application/json;charset=utf-8,"+encodeURIComponent(JSON.stringify(S));a.download="kantei-backup-"+iso(new Date())+".json";a.click()}
+function imp(el){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(x.done&&x.rec){S=x;init();save();draw()}else alert("形式が違います")}catch(e){alert("読み込めませんでした")}};r.readAsText(f)}
+const TABS=[["today","今週"],["rec","記録"]];
+function draw(){const sv=(document.getElementById("als")||{}).scrollTop;document.getElementById("app").innerHTML=`<div class="top"><h1>Planner</h1><div class="tic"><button class="mn" aria-label="すべての予定" onclick="alOpen()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></button><button class="mn" aria-label="予定を追加" onclick="nwOpen(iso(new Date()))"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button><button class="mn" aria-label="設定" onclick="menu=true;draw()">☰</button></div></div>`+({today,rec}[tab]||today)()+(menu?`<div class="sheet"><div class="sh"><b>設定</b><button class="mn" aria-label="閉じる" onclick="menu=false;draw()">✕</button></div>${more()}</div>`:"")+(sbAsk?`<div class="sheet"><div class="sh"><b>どちらのデータを使いますか</b></div><p class="note">このアカウントのクラウドと、この端末の両方にデータがあります。選ばなかった方は上書きされます。</p><div class="card" style="--c:var(--acc)"><b>クラウド</b><p class="note">${sbSum(sbAsk)}</p><button class="pri" onclick="sbUseCloud()" style="width:100%">クラウドのデータを使う</button></div><div class="card" style="--c:var(--line)"><b>この端末</b><p class="note">${sbSum(S)}</p><button onclick="sbUseLocal()" style="width:100%">この端末のデータで上書き</button></div></div>`:"")+(al?`<div class="sheet" id="als"><div class="sh"><b>すべての予定</b><button class="mn" aria-label="閉じる" onclick="al=false;draw()">✕</button></div>${alBox()}</div>`:"")+(ov?`<div class="sheet"><div class="sh"><b>過去の未完了</b><button class="mn" aria-label="閉じる" onclick="ov=false;draw()">✕</button></div>${ovBox()}</div>`:"")+(ed?`<div class="sheet"><div class="sh"><b>予定を編集</b><button class="mn" aria-label="閉じる" onclick="ed=null;edT=null;draw()">✕</button></div>${edBox()}</div>`:"")+(rc?`<div class="sheet"><div class="sh"><b>記録する</b><button class="mn" aria-label="閉じる" onclick="rc=null;draw()">✕</button></div>${rcBox()}</div>`:"")+(nw?`<div class="sheet"><div class="sh"><b>予定を追加</b><button class="mn" aria-label="閉じる" onclick="nw=null;draw()">✕</button></div>${nwBox()}</div>`:"")+(ad?`<div class="sheet"><div class="sh"><b>空いている土日に振り分け</b><button class="mn" aria-label="閉じる" onclick="ad=false;draw()">✕</button></div>${adBox()}</div>`:"")+pkBox()+(ts?`<div class="toast" role="status">完了にしました<button onclick="tsUndo()">取り消す</button></div>`:"");
+ const ae=document.getElementById("als");if(ae&&sv)ae.scrollTop=sv;
+ document.getElementById("tabs").innerHTML=TABS.map(([id,l])=>`<button class="${tab==id?"a":""}" onclick="tab='${id}';draw();scrollTo(0,0)">${l}</button>`).join("")}
+const hm=t=>{const d=new Date(t);return md(iso(d))+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
+function sbSum(x){const p=x.plan||[];return `予定${p.reduce((a,w)=>a+w.items.filter(Boolean).length,0)}件・記録${(x.rec||[]).length}件${x._t?"・更新 "+hm(x._t):""}`}
+function sbLocal(x){S=x;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}init();draw()}
+function sbPush(){if(!sb||!sbU)return;clearTimeout(sbTm);sbTm=setTimeout(sbPushNow,1500)}
+async function sbPushNow(){if(!sb||!sbU)return;S._sid=sbU.id;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}const {error}=await sb.from("planner_data").upsert({user_id:sbU.id,data:S,updated_at:new Date().toISOString()});sbErr=error?error.message:"";if(!error)sbLast=hm(Date.now());if(menu)draw()}
+async function sbPull(){if(!sb||!sbU)return;const {data,error}=await sb.from("planner_data").select("data").eq("user_id",sbU.id).maybeSingle();if(error){sbErr=error.message;if(menu)draw();return}sbErr="";
+ const r=data&&data.data,has=S.rec.length||(S.plan||[]).some(w=>w.items.some(Boolean));
+ if(!r){sbPushNow();return}
+ if(S._sid!==sbU.id){if(has&&JSON.stringify(r)!==JSON.stringify({...S,_sid:r._sid})){sbAsk=r;draw();return}r._sid=sbU.id;sbLocal(r);sbLast=hm(Date.now());return}
+ if((r._t||0)>(S._t||0)){sbLocal(r);sbLast=hm(Date.now())}else if((S._t||0)>(r._t||0))sbPushNow();else sbLast=sbLast||hm(Date.now())}
+function sbUseCloud(){const r=sbAsk;sbAsk=null;r._sid=sbU.id;sbLocal(r);sbLast=hm(Date.now())}
+function sbUseLocal(){sbAsk=null;S._t=Date.now();sbPushNow();draw()}
+function sbIn(){if(sb)sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}})}
+async function sbOut(){if(!sb)return;clearTimeout(sbTm);await sb.auth.signOut();sbU=null;sbLast="";draw()}
+function sbInit(){if(!SB_URL||!window.supabase)return;sb=supabase.createClient(SB_URL,SB_KEY);sb.auth.onAuthStateChange((ev,ses)=>{const u=ses&&ses.user,was=sbU&&sbU.id;sbU=u||null;if(u&&was!==u.id)setTimeout(sbPull,0);draw()});draw()}
+function sbBox(){return `<div class="card" style="--c:var(--acc)"><h3>アカウント</h3>${!sb?'<p class="note">ログイン機能を読み込めていません（オフラインの可能性があります）。データはこの端末に保存されています。</p>':sbU?`<p class="note">${esc(sbU.email||"")} でログイン中<br>${sbErr?"同期できませんでした："+esc(sbErr):sbLast?"最終同期 "+sbLast:"同期中…"}</p><button onclick="sbOut()" style="width:100%">ログアウト</button>`:'<p class="note">Googleでログインすると、データがクラウドに保存され、ほかの端末でも同じ内容を使えます。ログインしなくても、この端末だけで使えます。</p><button class="pri" onclick="sbIn()" style="width:100%">Googleでログイン</button>'}</div>`}
+draw();chk();setInterval(chk,30000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){chk();draw();sbPull()}});
+booted=true;
+if(SB_URL)try{const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js";sc.onload=sbInit;document.head.appendChild(sc)}catch(e){}
+</script><script>
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})})}
+</script>
+</body></html>
